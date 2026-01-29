@@ -1,0 +1,104 @@
+.header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-elevated);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.logo {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+}
+
+.nav {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navItem:hover {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+}
+
+.navItem.active {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.navIcon {
+    font-size: 16px;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.userInfo {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    transition: background-color 0.2s;
+}
+
+.logoutBtn:hover {
+    background-color: var(--color-background);
+}
+
+.logoutIcon {
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .userInfo {
+        display: none;
+    }
+
+    .navItem span:not(.navIcon) {
+        display: none;
+    }
+
+    .logoutBtn span:not(.logoutIcon) {
+        display: none;
+    }
+}

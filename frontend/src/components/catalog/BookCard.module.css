@@ -1,0 +1,111 @@
+.card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.imageContainer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background-color: var(--color-background);
+}
+
+.image {
+    object-fit: cover;
+}
+
+.content {
+    padding: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: 28px;
+    letter-spacing: -0.2px;
+    color: var(--color-text-primary);
+
+    /* Truncate long titles */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.author {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    line-height: 20px;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--spacing-xs);
+}
+
+.price {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.buttonInCart {
+    background-color: var(--color-status-done);
+}
+
+.buttonInCart:hover {
+    background-color: #0d9668;
+}
+
+.buttonIcon {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: var(--font-size-sm);
+    }
+
+    .price {
+        font-size: var(--font-size-sm);
+    }
+
+    .button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .button span {
+        display: none;
+    }
+}

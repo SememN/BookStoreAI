@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: paperbook-db
+    environment:
+      POSTGRES_DB: paperbook
+      POSTGRES_USER: paperbook
+      POSTGRES_PASSWORD: paperbook123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperbook -d paperbook"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - paperbook-network
+
+  backend:
+    build: ./backend
+    container_name: paperbook-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/paperbook
+      SPRING_DATASOURCE_USERNAME: paperbook
+      SPRING_DATASOURCE_PASSWORD: paperbook123
+      JWT_SECRET: VGhpc0lzQVZlcnlTZWN1cmVTZWNyZXRLZXlGb3JQYXBlckJvb2tTdG9yZUFwcGxpY2F0aW9uMjAyNg==
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - paperbook-network
+
+  frontend:
+    build: ./frontend
+    container_name: paperbook-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+    depends_on:
+      - backend
+    networks:
+      - paperbook-network
+
+volumes:
+  postgres_data:
+
+networks:
+  paperbook-network:
+    driver: bridge

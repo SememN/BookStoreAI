@@ -1,0 +1,90 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-elevated);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    text-decoration: none;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.staffLink {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+}
+
+.staffLink:hover {
+    color: var(--color-text-primary);
+}
+
+.cartButton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    transition: background-color 0.2s;
+}
+
+.cartButton:hover {
+    background-color: var(--color-background);
+}
+
+.cartIcon {
+    width: 24px;
+    height: 24px;
+}
+
+.cartBadge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    min-width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+@media (max-width: 480px) {
+    .staffLink {
+        display: none;
+    }
+}
